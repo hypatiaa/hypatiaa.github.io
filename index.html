@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>hypatiaa · Proof Atlas &amp; FVLT Viewers Directory</title>
+<style>
+:root{
+  --bg:#101317;
+  --panel:#161b21;
+  --panel2:#1b222a;
+  --line:#343a40;
+  --fg:#f2eee4;
+  --sub:#bec5c8;
+  --muted:#8f9aa0;
+  --gold:#e7c889;
+  --blue:#9db8e8;
+  --green:#8fd1a6;
+  --mono:"IBM Plex Mono",Consolas,"SFMono-Regular",monospace;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans)}
+a{color:var(--blue);text-underline-offset:.22em}
+a:hover{color:var(--gold)}
+header{border-bottom:1px solid var(--line);background:rgba(16,19,23,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.nav,.wrap,footer{max-width:1240px;margin:0 auto;padding:0 24px}
+.nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.wordmark{font:600 15px var(--mono);color:var(--fg);text-decoration:none;letter-spacing:.02em}
+.wordmark span{color:var(--gold)}
+.navlinks{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}
+.navlinks a{text-decoration:none;color:var(--sub)}
+.navlinks a:hover{color:var(--gold)}
+
+.hero{padding:44px 0 28px;border-bottom:1px solid var(--line)}
+.kicker{font:12px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin:0 0 10px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.12;margin:0 0 12px;font-weight:650;letter-spacing:-.02em}
+.lead{max-width:760px;color:var(--sub);margin:0 0 24px;font-size:17px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.search{flex:1 1 280px;max-width:440px;background:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:10px 14px;font:15px var(--sans);outline:none}
+.search:focus{border-color:var(--gold)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--panel);border:1px solid var(--line);color:var(--sub);border-radius:999px;padding:7px 14px;font:13px var(--mono);cursor:pointer;transition:.15s border-color,.15s color,.15s background}
+.pill:hover{border-color:var(--blue);color:var(--fg)}
+.pill.active{background:rgba(231,200,137,.14);border-color:var(--gold);color:var(--gold)}
+
+section{padding:32px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:22px;margin:0;font-weight:620;letter-spacing:-.01em}
+.sec-sub{font:13px var(--mono);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.grid.hero-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:border-color .15s,background .15s}
+.card:hover{border-color:#53606c;background:var(--panel2)}
+.card.featured{border-color:rgba(231,200,137,.55);background:linear-gradient(160deg,rgba(231,200,137,.08),var(--panel) 58%)}
+.card.featured:hover{border-color:var(--gold)}
+.tag{display:inline-block;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:6px}
+.tag.blue{color:var(--blue)}
+.tag.green{color:var(--green)}
+.card h3{margin:0 0 8px;font-size:18px;line-height:1.3;font-weight:620}
+.card h3 a{color:var(--fg);text-decoration:none}
+.card h3 a:hover{color:var(--gold)}
+.card p{margin:0;color:var(--sub);font-size:14.5px;line-height:1.55}
+.meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font:12.5px var(--mono);padding-top:10px;border-top:1px solid rgba(52,58,64,.65)}
+.meta a.open{color:var(--gold);text-decoration:none;font-weight:600}
+.meta a.open:hover{text-decoration:underline}
+.meta a.src{color:var(--blue);text-decoration:none}
+.meta a.src:hover{text-decoration:underline}
+.meta .muted{color:var(--muted)}
+
+.empty{display:none;padding:28px;border:1px dashed var(--line);border-radius:10px;color:var(--sub);text-align:center;margin:24px 0}
+
+footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--sub);font-size:13.5px}
+.repos{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px;font:13px var(--mono)}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="wordmark" href="#top"><span>hypatiaa</span> / pages directory</a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#sec-atlas">Proof Atlas</a>
+      <a href="#sec-viewers">Viewers</a>
+      <a href="#sec-tools">Fourier Tools</a>
+      <a href="#sec-papers">Sites &amp; Papers</a>
+      <a href="#sec-repos">GitHub Repos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <p class="kicker">saphir · Factorial Vernier Lattice Transform &amp; Arithmetic Fourier Energy</p>
+    <h1>Proof Atlas &amp; Interactive Viewers</h1>
+    <p class="lead">Root directory for all live GitHub Pages published under <code>hypatiaa.github.io</code>: the Riemann Hypothesis Proof Atlas, interactive phasor/oracle/geometric viewers, FVLT Fourier instruments, papers, and public repositories.</p>
+    <div class="toolbar">
+      <input id="search" class="search" type="search" placeholder="Filter directory (e.g. Proof Atlas, zeta, raven, Mertens, García, Fock)…" aria-label="Filter pages">
+      <div class="filters" role="group" aria-label="Category filter">
+        <button class="pill active" data-cat="all">All</button>
+        <button class="pill" data-cat="atlas">Proof Atlas</button>
+        <button class="pill" data-cat="viewers">Viewers</button>
+        <button class="pill" data-cat="tools">Fourier Tools</button>
+        <button class="pill" data-cat="papers">Sites &amp; Papers</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="empty" class="empty">No matching pages in the directory. Clear the filter to view all entries.</div>
+
+  <section id="sec-atlas" data-section="atlas">
+    <div class="sec-head">
+      <h2>Proof Atlas &amp; Dependency Maps</h2>
+      <span class="sec-sub">Interactive 2D/3D proof walks, Lean theorem pins, and dependency structure</span>
+    </div>
+    <div class="grid hero-grid">
+      <article class="card featured" data-cat="atlas" data-text="proof atlas riemann hypothesis minimal spine square root cancellation liu alpoge lean">
+        <div>
+          <span class="tag">Featured · Main Proof Atlas</span>
+          <h3><a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/">Proof Atlas · Riemann Hypothesis ↗</a></h3>
+          <p>Main interactive Proof Atlas covering 112 walks and 468 nodes linking arithmetic Fourier energy, square-root cancellation, Liu–Sernau minimal spine, Alpöge's automorphic window, and Lean 4 replay evidence (Minimal Spine, Square-Root Cancellation, and evidence pages open directly inside).</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/">Open Proof Atlas ↗</a>
+          <a class="src" href="https://github.com/hypatiaa/arithmetic-fourier-rh/tree/main/proof-atlas">Source ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="atlas" data-text="fvlt kernel dependency atlas v3.5.0 lean theorem ratioque">
+        <div>
+          <span class="tag">Kernel Atlas</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/kernel-atlas/">FVLT v3.5.0 Kernel Dependency Atlas ↗</a></h3>
+          <p>Interactive dependency map of the locked FVLT kernel definitions, axioms, conductor energy theorems, and Lean formalization coverage.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/kernel-atlas/">Open Kernel Atlas ↗</a>
+          <a class="src" href="https://github.com/hypatiaa/FVLT">Repo ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sec-viewers" data-section="viewers">
+    <div class="sec-head">
+      <h2>Interactive Viewers</h2>
+      <span class="sec-sub"><a href="https://github.com/hypatiaa/FVLT/tree/main/viewers">Browse viewer source directory on GitHub ↗</a></span>
+    </div>
+    <div class="grid">
+      <article class="card featured" data-cat="viewers" data-text="zeta phasor viewer hardy z eta arithmetic fourier energy mpmath">
+        <div>
+          <span class="tag">Featured Viewer · Zeta</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/viewers_latest/zeta_phasor_viewer.html">Zeta Phasor Viewer ↗</a></h3>
+          <p>Interactive visualization of ζ(s), Hardy's Z(t), Dirichlet eta partial sums, critical-line spirals, and arithmetic Fourier energy cross-checked against mpmath reference tables.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/viewers_latest/zeta_phasor_viewer.html">Open Viewer ↗</a>
+          <a class="src" href="https://github.com/hypatiaa/FVLT/tree/main/viewers/zeta_phasor_viewer">Source ↗</a>
+        </div>
+      </article>
+
+      <article class="card featured" data-cat="viewers" data-text="combined formula instrument oracle lissajous clifford torus hopf fvlt">
+        <div>
+          <span class="tag">Featured Viewer · Geometry</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/viewers_latest/combined-oracle.html">FVLT Combined Formula Instrument ↗</a></h3>
+          <p>Linked Lissajous, Clifford torus, and Hopf fibration views for factorial-shell arithmetic Fourier modes and geometric phase readout.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/viewers_latest/combined-oracle.html">Open Viewer ↗</a>
+          <a class="src" href="https://github.com/hypatiaa/FVLT/tree/main/viewers/combined_oracle">Source ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="viewers" data-text="the raven drawing score lean phasors stereo sound cyclotomic">
+        <div>
+          <span class="tag">Viewer · Audio &amp; Lean</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/raven/">The Raven · Drawing Score ↗</a></h3>
+          <p>Cyclotomic phasor drawing player with Lean 4 geometric verification and stereo sound synthesis.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/raven/">Open Player ↗</a>
+          <a class="src" href="https://github.com/hypatiaa/FVLT/tree/main/viewers/raven">Source ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="viewers" data-text="mertens pen viewer factorial tower mobius trajectory">
+        <div>
+          <span class="tag">Viewer · Möbius</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/viewers_latest/mertens_pen_viewer_v0_2.html">Mertens Pen Viewer (v0.2) ↗</a></h3>
+          <p>3D pen trajectory viewer tracing the Mertens sum M(X) across factorial-tower scales and prime-to-six bands.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/viewers_latest/mertens_pen_viewer_v0_2.html">Open v0.2 ↗</a>
+          <a class="src" href="https://hypatiaa.github.io/FVLT/viewers_latest/mertens_pen_viewer_v0_1_1.html">v0.1.1 ↗</a>
+          <a class="src" href="https://github.com/hypatiaa/FVLT/tree/main/viewers/mertens_pen">Source ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="viewers" data-text="factorial oracle shor pennylane benchmark two-frequency helix centered fourier comb">
+        <div>
+          <span class="tag">Viewer · Benchmark</span>
+          <h3><a href="https://hypatiaa.github.io/factorial-oracle/">Factorial Oracle · PennyLane &amp; Shor Reply ↗</a></h3>
+          <p>Original GeoGebra-derived Factorial Oracle benchmark paired with PennyLane audits and Lean proofs of the two-frequency helix and centered Fourier comb.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/factorial-oracle/">Open Site ↗</a>
+          <a class="src" href="https://github.com/hypatiaa/factorial-oracle">Source ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="viewers" data-text="genesis garcia mode generalized kloosterman sums phase phasors">
+        <div>
+          <span class="tag">Viewer · GENESIS</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/viewers_latest/genesis-garcia-.html">GENESIS — García Mode · Generalized Kloosterman Sums ↗</a></h3>
+          <p>Phasor decomposition of generalized Kloosterman sums and unit-coset cancellations at denominator q.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/viewers_latest/genesis-garcia-.html">Open Viewer ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="viewers" data-text="genesis garcia cyclic supercharacters per-orbit sigma">
+        <div>
+          <span class="tag">Viewer · GENESIS</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/viewers_latest/genesis-garcia-2_per-orbit.html">GENESIS — García Mode · Per-Orbit Supercharacters ↗</a></h3>
+          <p>Per-orbit cyclic supercharacter breakdown σ_X(y) and orbit-coset phase alignment.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/viewers_latest/genesis-garcia-2_per-orbit.html">Open Viewer ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="viewers" data-text="genesis garcia cyclic supercharacters sums sigma">
+        <div>
+          <span class="tag">Viewer · GENESIS</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/viewers_latest/genesis-garcia_sums.html">GENESIS — García Mode · Cyclic Supercharacter Sums ↗</a></h3>
+          <p>Aggregated cyclic supercharacter sum readout and signed orbit accumulation view.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/viewers_latest/genesis-garcia_sums.html">Open Viewer ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="viewers" data-text="genesis orbit supercharacter ramanujan sum viewer">
+        <div>
+          <span class="tag">Viewer · GENESIS</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/viewers_latest/genesis-ramanujan.html">GENESIS — Orbit → Supercharacter → Ramanujan Sum ↗</a></h3>
+          <p>Traces discrete unit orbits directly to Ramanujan sums and real integer cancellations.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/viewers_latest/genesis-ramanujan.html">Open Viewer ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="viewers" data-text="gauss hidden menagerie fvlt characters">
+        <div>
+          <span class="tag">Viewer · Genesis</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/genesis/menagerie.html">Gauss’ Hidden Menagerie ↗</a></h3>
+          <p>Interactive gallery of Gauss sum orbits and cyclotomic interference shapes.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/genesis/menagerie.html">Open Viewer ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="viewers" data-text="genesis fourier paths v0.2 v0.1 trajectories">
+        <div>
+          <span class="tag">Viewer · Genesis</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/genesis/genesis_fourier_paths_v0_2.html">Genesis · Fourier Paths (v0.2) ↗</a></h3>
+          <p>Interactive path-geometry explorer for Genesis arithmetic Fourier sums.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/genesis/genesis_fourier_paths_v0_2.html">Open v0.2 ↗</a>
+          <a class="src" href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/genesis/genesis_fourier_paths_v0_1.html">v0.1 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sec-tools" data-section="tools">
+    <div class="sec-head">
+      <h2>FVLT Fourier Interactive Tools</h2>
+      <span class="sec-sub">Browser companions for conductor energy, García torus, Gram pairing &amp; local Cartan probes</span>
+    </div>
+    <div class="grid">
+      <article class="card" data-cat="tools" data-text="fvlt fourier mcp tools hub directory">
+        <div>
+          <span class="tag blue">Tools Hub</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/">FVLT Fourier Tools Index ↗</a></h3>
+          <p>Landing hub and reference documentation for the FVLT Fourier analysis and browser tool suite.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/">Open Hub ↗</a>
+          <a class="src" href="https://github.com/hypatiaa/FVLT/tree/main/tools/fvlt-fourier">Source ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="tools" data-text="garcia phase torus fvlt fourier">
+        <div>
+          <span class="tag blue">Interactive Tool</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/garcia_torus.html">García Phase Torus ↗</a></h3>
+          <p>Interactive torus projection for García mode phase distributions and Kloosterman cosets.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/garcia_torus.html">Open Tool ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="tools" data-text="conductor transfer fvlt fourier exact energy">
+        <div>
+          <span class="tag blue">Interactive Tool</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/conductor_transfer.html">Conductor Transfer ↗</a></h3>
+          <p>Inspect exact-conductor Fourier energy transfers across shells and modulus ladders.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/conductor_transfer.html">Open Tool ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="tools" data-text="gram pairing glued middle block liu fvlt fourier">
+        <div>
+          <span class="tag blue">Interactive Tool</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/gram_pairing.html">Gram Pairing ↗</a></h3>
+          <p>Interactive Gram pairing and glued middle-block inspector for bilinear form decompositions.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/gram_pairing.html">Open Tool ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="tools" data-text="local cartan probe padic liu fvlt fourier">
+        <div>
+          <span class="tag blue">Interactive Tool</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/padic_cartan.html">Local Cartan Probe ↗</a></h3>
+          <p>P-adic Cartan coset and flag-stabilizer matrix conjugation inspector.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/padic_cartan.html">Open Tool ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sec-papers" data-section="papers">
+    <div class="sec-head">
+      <h2>Project Sites, Lean Index &amp; Papers</h2>
+      <span class="sec-sub">Overview hubs, formalized theorem catalogs, and research writeups</span>
+    </div>
+    <div class="grid">
+      <article class="card" data-cat="papers" data-text="fvlt ratioque factorial vernier lattice transform main site kernel v3.5.0">
+        <div>
+          <span class="tag green">Project Site</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/">FVLT · Ratioque Factorial Vernier Lattice Transform ↗</a></h3>
+          <p>Main FVLT project overview covering locked kernel releases (v3.5.0), Fock/Virasoro results, and pinned Lean repositories.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/">Open Site ↗</a>
+          <a class="src" href="https://github.com/hypatiaa/FVLT">Repo ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="papers" data-text="lean sources index fvlt theorems projects">
+        <div>
+          <span class="tag green">Index</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/lean/">FVLT Lean Sources Index ↗</a></h3>
+          <p>Navigable index of Lean 4 formalizations, replays, and axiom audits across the FVLT repository.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/lean/">Open Index ↗</a>
+          <a class="src" href="https://github.com/hypatiaa/FVLT/tree/main/Lean">GitHub Lean/ ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="papers" data-text="coherent arithmetic fourier energy coprime mobius lean paper rh">
+        <div>
+          <span class="tag green">Paper</span>
+          <h3><a href="https://hypatiaa.github.io/arithmetic-fourier-rh/paper/arithmetic_fourier_lean.html">Coherent Arithmetic Fourier Energy &amp; Lean Equivalences ↗</a></h3>
+          <p>Formal paper establishing the unconditional Lean 4 equivalences between coherent arithmetic Fourier energy, coprime Möbius cancellation, and RH (portal at <a href="https://hypatiaa.github.io/arithmetic-fourier-rh/">arithmetic-fourier-rh/</a>).</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/arithmetic-fourier-rh/paper/arithmetic_fourier_lean.html">Read Paper ↗</a>
+          <a class="src" href="https://github.com/hypatiaa/arithmetic-fourier-rh">Repo ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="papers" data-text="what the fock kernel review recovers paper">
+        <div>
+          <span class="tag green">Paper</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/papers/fock-review.html">What the Fock Kernel Review Recovers ↗</a></h3>
+          <p>Review note on the one-particle Fock space interpretation of exact-conductor energy.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/papers/fock-review.html">Read Note ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="papers" data-text="where a four-slot operator sends a fourier signal paper isp">
+        <div>
+          <span class="tag green">Paper</span>
+          <h3><a href="https://hypatiaa.github.io/FVLT/papers/isp-reply.html">Where a Four-Slot Operator Sends a Fourier Signal ↗</a></h3>
+          <p>Expository note and formal summary on four-slot Fourier projection behavior.</p>
+        </div>
+        <div class="meta">
+          <a class="open" href="https://hypatiaa.github.io/FVLT/papers/isp-reply.html">Read Note ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer id="sec-repos">
+    <div><strong>Public GitHub Repositories (<code>hypatiaa</code>)</strong> · maintained for <code>saphir</code></div>
+    <div class="repos">
+      <a href="https://github.com/hypatiaa/arithmetic-fourier-rh">arithmetic-fourier-rh ↗</a>
+      <a href="https://github.com/hypatiaa/FVLT">FVLT ↗</a>
+      <a href="https://github.com/hypatiaa/factorial-oracle">factorial-oracle ↗</a>
+      <a href="https://github.com/hypatiaa/cat0-cube-complexes">cat0-cube-complexes ↗</a>
+      <a href="https://github.com/hypatiaa/mcomb-raven">mcomb-raven ↗</a>
+      <a href="https://github.com/hypatiaa/public">public ↗</a>
+      <a href="https://github.com/hypatiaa/formal-math">formal-math ↗</a>
+      <a href="https://github.com/hypatiaa/hypatiaa.github.io">hypatiaa.github.io ↗</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  const search = document.getElementById("search");
+  const pills = Array.from(document.querySelectorAll(".pill"));
+  const cards = Array.from(document.querySelectorAll("article.card"));
+  const sections = Array.from(document.querySelectorAll("main > section"));
+  const empty = document.getElementById("empty");
+  let activeCat = "all";
+
+  function applyFilter(){
+    const q = search.value.trim().toLowerCase();
+    let visibleTotal = 0;
+    for (const card of cards){
+      const catOk = activeCat === "all" || card.dataset.cat === activeCat;
+      const hay = (card.dataset.text + " " + card.textContent).toLowerCase();
+      const qOk = !q || hay.includes(q);
+      const show = catOk && qOk;
+      card.classList.toggle("hidden", !show);
+      if (show) visibleTotal++;
+    }
+    for (const sec of sections){
+      const anyShown = sec.querySelector("article.card:not(.hidden)") !== null;
+      sec.classList.toggle("hidden", !anyShown);
+    }
+    empty.style.display = visibleTotal === 0 ? "block" : "none";
+  }
+
+  pills.forEach(p => p.addEventListener("click", () => {
+    pills.forEach(x => x.classList.remove("active"));
+    p.classList.add("active");
+    activeCat = p.dataset.cat;
+    applyFilter();
+  }));
+  search.addEventListener("input", applyFilter);
+})();
+</script>
+</body>
+</html>
