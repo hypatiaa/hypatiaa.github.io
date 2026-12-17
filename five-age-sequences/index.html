@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Five age sequences · FVLT</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:20px 4%;font:16px/1.45 system-ui;color:#183c37;background:#f5f4ed;font-variant-numeric:tabular-nums}
+a{color:#086258}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+header,small{font-size:13px}header{border-bottom:1px solid #c3cdc5;padding-bottom:12px}h1,h2{font:normal clamp(32px,5vw,52px)/1.08 Georgia;margin:20px 0 8px;letter-spacing:-.03em}h2{font-size:26px}p{margin:8px 0 14px}section,details{background:#fffefa;border:1px solid #d1dbd1;border-radius:14px;padding:16px;margin-top:14px}
+button{background:white;color:#18453e;border:1px solid #b4c7bc;border-radius:8px;font:600 14px system-ui;cursor:pointer;min-height:40px;padding:8px 12px}nav button{flex:1}button[aria-pressed=true]{background:#145549;color:white}button:disabled{opacity:.4}button:focus-visible,a:focus-visible{outline:3px solid #d88336}
+#plot{width:100%;height:clamp(225px,35vw,340px);display:block;touch-action:pan-y;cursor:crosshair}#hint{display:block;min-height:40px;margin-top:10px}
+input{width:100%;accent-color:#145549;min-height:30px;margin:0}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:8px 3px;border-bottom:1px solid #e1e5dd}td:first-child,th:first-child{text-align:left}td button{font-size:inherit;padding:0;min-height:32px;text-align:left;border:0;background:transparent;color:inherit}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}tr.dim{opacity:.48}summary{cursor:pointer;font-weight:650}
+#ties button{margin:3px}#note{border-left:3px solid #bf762a;padding-left:12px;margin-top:18px}code{overflow-wrap:anywhere}#links p{border-top:1px solid #dde6dd;padding-top:10px}#links a{margin-right:14px}
+@media(max-width:550px){body{padding:14px 10px}section,details{padding:10px}nav button{padding:6px 3px;font-size:13px}table{font-size:12px}td,th{padding:5px 1px}#hint{min-height:58px}header{font-size:12px}}
+</style>
+<header><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/#evidence-auditor">← FVLT tools</a><b>FVLT · CASE STUDY 01</b></header>
+<h1>Five studies, one pattern</h1>
+<p><a href="https://blacklight.science/posts/papers-report-rng-data/">Blacklight identified these five studies</a>. We checked their public supplementary spreadsheets against the same sequence of NumPy draws from seed 42. This is a selected comparison. It cannot establish how the values got there, who produced them, or anyone’s intent.</p>
+<p>Each line follows the first 40 ages in a different workbook. The horizontal axis is row order. Matching positions indicate row order only. No participants were linked across studies.</p>
+<section>
+<nav aria-label="Chart display"><button data-v="0">Age in years</button><button data-v="1">Aligned</button><button data-v="2">Residuals</button></nav>
+<small id="hint"></small>
+<svg id="plot" role="img" aria-label="Five age sequences by observation position. Use the position slider to read individual values."></svg>
+<div class="line"><small>1–32 · fitted</small><small style="background:#fae8cb;padding:2px 6px">33–40 · checked later</small></div>
+<input aria-label="Observation position" type="range" min="1" max="40" value="1" id="pick">
+<div class="line"><button id="back" aria-label="Previous position">←</button><b id="pos" aria-live="polite"></b><button id="next" aria-label="Next position">→</button></div>
+<table><thead><tr><th>Study</th><th>Age</th><th>Aligned</th><th>Δ years</th></tr></thead><tbody id="values"></tbody></table>
+<p id="draw"></p>
+<div class="line"><small>Tap a study name to isolate it.</small><button id="all">Show all</button></div>
+</section>
+<h2>Where do they differ?</h2>
+<p>Of 780 pairs of positions, 778 have the same strict ordering in all five studies. The other two have ties in some studies. No pair reverses. Tap either position to inspect it.</p>
+<div id="ties"></div>
+<p><button id="peak">Largest absolute residual</button> <button id="held">First follow-up row</button></p>
+<details><summary>How the lines were aligned</summary>
+<p>For each study the auditor fitted age ≈ a + b × z using the first 32 observations, with z drawn in order from NumPy RandomState(42).standard_normal(40). The aligned view plots (age − a) / b against z. This reverses a fitted scale and offset. It is different from standardizing by the sample mean and SD.</p>
+<p>Residuals show reported age minus fitted age, in years. The reference line is zero. Four columns use tolerance 0.00501 years plus a small numerical allowance. Vestibular rehab uses 10⁻¹⁰ times the first 32 values’ range. The table rounds for display. The chart and checks use the underlying values.</p>
+<p>All 160 fitting observations and all 40 subsequent observations matched within tolerance. The follow-up used the same parameters. These are selected examples from <a href="https://blacklight.science/posts/papers-report-rng-data/">Blacklight’s investigation</a>. They were already identified before our checks. The fit is descriptive and supplies no probability of wrongdoing.</p>
+</details>
+<details><summary>Open the papers and original workbooks</summary><div id="links"></div></details>
+<p><a href="https://github.com/hypatiaa/hypatiaa.github.io/tree/main/fvlt-auditor-mcp">Evidence Auditor MCP · setup and limitations</a></p>
+<p id="note">This auditor can miss altered data and flag legitimate observations. It cannot establish fabrication, AI use, misconduct, or intent. A clean result does not establish authenticity. Verify findings independently against the original records and study protocol. Never use a result alone to accuse anyone or make a decision affecting them. Provided as is, without warranty. You are responsible for interpreting and using the results. To the fullest extent permitted by law, the creators and distributors accept no responsibility or liability for results, errors, omissions, or consequences of use.</p>
+<script>
+const {studies:S,z,ties}={"z":[0.4967141530112327,-0.13826430117118466,0.6476885381006925,1.5230298564080254,-0.23415337472333597,-0.23413695694918055,1.5792128155073915,0.7674347291529088,-0.4694743859349521,0.5425600435859647,-0.46341769281246226,-0.46572975357025687,0.24196227156603412,-1.913280244657798,-1.7249178325130328,-0.5622875292409727,-1.0128311203344238,0.3142473325952739,-0.9080240755212109,-1.4123037013352915,1.465648768921554,-0.22577630048653566,0.06752820468792384,-1.4247481862134568,-0.5443827245251827,0.11092258970986608,-1.1509935774223028,0.37569801834567196,-0.600638689918805,-0.2916937497932768,-0.6017066122293969,1.8522781845089378,-0.013497224737933921,-1.0577109289559004,0.822544912103189,-1.2208436499710222,0.2088635950047554,-1.9596701238797756,-1.3281860488984305,0.19686123586912352],"studies":[{"label":"Aging and pain","ages":[77.47,73.33,78.45,84.16,72.7,72.7,84.53,79.23,71.17,77.77,71.21,71.19,75.81,61.76,62.98,70.56,67.63,76.28,68.31,65.02,83.79,72.76,74.67,64.94,70.68,74.95,66.73,76.68,70.31,72.33,70.31,86.31,74.14,67.33,79.59,66.27,75.59,61.45,65.57,75.51],"sheet":"Sheet1","col":"A","doi":"https://doi.org/10.3389/fnagi.2025.1656854","source":"https://pmc-oa-opendata.s3.amazonaws.com/PMC12580282.1/Table_1.xlsx","hash":"189a709fb2fb5d3dda06d7d2fa08e883d6e1fe987880fb078c5d30d5bed2174c","a":74.2301640490411,"b":6.52021322179392,"precision":2,"tol":0.0050100000024549994},{"label":"Fibromyalgia","ages":[68.65,64.44,69.65,75.46,63.81,63.81,75.83,70.45,62.25,68.96,62.29,62.27,66.96,52.67,53.92,61.63,58.64,67.44,59.34,56,75.08,63.86,65.81,55.91,61.75,66.1,57.73,67.85,61.38,63.43,61.37,77.64,65.27,58.35,70.81,57.27,66.74,52.37,56.55,66.67],"sheet":"Sheet1","col":"B","doi":"https://doi.org/10.3389/fbioe.2025.1622679","source":"https://pmc-oa-opendata.s3.amazonaws.com/PMC12457825.1/Table1.xlsx","hash":"a51299ab5a11b0e912fce5d3ca926040214f552342b22287b4579848df540dcf","a":65.35991137456743,"b":6.63047270594133,"precision":2,"tol":0.005010000002497},{"label":"Knee osteoarthritis","ages":[78.31,74.53,79.2,84.41,73.96,73.96,84.75,79.92,72.55,78.58,72.59,72.58,76.79,63.96,65.08,72,69.32,77.22,69.94,66.94,84.07,74.01,75.75,66.87,72.11,76.01,68.5,77.59,71.77,73.61,71.77,86.37,75.27,69.05,80.24,68.08,76.59,63.68,67.44,76.52],"sheet":"RawData","col":"A","doi":"https://doi.org/10.3389/fmed.2026.1772639","source":"https://pmc-oa-opendata.s3.amazonaws.com/PMC13050852.1/Table_1.xlsx","hash":"0561af8cc3802bfff7180c812f8e4867b869b1555da6cc02bf62be99a5dcdc51","a":75.34914130574657,"b":5.952094236335247,"precision":2,"tol":0.005010000002241},{"label":"Knee replacement","ages":[71.38,67.49,72.3,77.66,66.91,66.91,78,73.04,65.47,71.66,65.5,65.49,69.82,56.63,57.78,64.9,62.14,70.26,62.78,59.7,77.31,66.96,68.75,59.62,65.01,69.02,61.3,70.64,64.66,66.55,64.66,79.68,68.26,61.87,73.37,60.87,69.62,56.35,60.21,69.54],"sheet":"Sheet1","col":"A","doi":"https://doi.org/10.3389/fmed.2026.1760680","source":"https://pmc-oa-opendata.s3.amazonaws.com/PMC13066311.1/Table_1.xlsx","hash":"bc18a8a16793a21a018e099d8a5821f2929ea5a4114c3567d54fbfd50ce09a16","a":68.33969141317607,"b":6.119966581754863,"precision":2,"tol":0.005010000002305},{"label":"Vestibular rehab","ages":[47.80357076505616,44.62867849414408,48.55844269050346,52.93514928204013,44.14923312638332,44.1493152152541,53.21606407753696,49.15717364576454,42.97262807032524,48.03280021792983,43.00291153593769,42.99135123214872,46.52981135783017,35.75359877671101,36.69541083743484,42.50856235379513,40.25584439832788,46.89123666297637,40.77987962239395,38.25848149332354,52.64824384460777,44.19111849756732,45.65764102343962,38.19625906893272,42.59808637737409,45.87461294854933,39.56503211288849,47.19849009172836,42.31680655040598,43.86153125103362,42.31146693885302,54.58139092254468,45.25251387631033,40.0314453552205,49.43272456051594,39.21578175014489,46.36431797502378,35.52164938060112,38.67906975550785,46.30430617934562],"sheet":"Sheet1","col":"B","doi":"https://doi.org/10.3389/fneur.2025.1524324","source":"https://pmc-oa-opendata.s3.amazonaws.com/PMC11834867.1/Table_1.xlsx","hash":"847548e39ee5e3ad640ca1c1a36a7429d1629c1b9ea07ffa5b26bcde6c6efe96","a":45.32,"b":5,"precision":-1,"tol":1.882779214583367e-09}],"ties":[[5,6],[29,31]]}, $=id=>document.getElementById(id),colors=['#a34320','#2062aa','#00745a','#884499','#a47600'];
+let mode=0,idx=0,solo=-1;
+const delta=(s,j)=>s.ages[j]-(s.a+s.b*z[j]),aligned=(s,j)=>(s.ages[j]-s.a)/s.b;
+const fmt=x=>Math.abs(x)<1e-10?'≈0':(x>0?'+':'')+x.toFixed(7);
+const spot=(s,j)=>mode===0?s.ages[j]:mode===1?aligned(s,j):delta(s,j);
+const svg=$('plot');
+function render(){
+ const w=svg.clientWidth,h=svg.clientHeight,l=mode===2?54:31,r=w-11,t=16,b=h-24,x=j=>l+j*(r-l)/39;
+ const [min,max,step]=[[30,90,10],[-2.5,2,0.5],[-.006,.006,.002]][mode],y=v=>b-(v-min)*(b-t)/(max-min);
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ let out='<rect fill="#fae8cb" x="'+x(31.5)+'" width="'+(r-x(31.5))+'" y="'+t+'" height="'+(b-t)+'"/>';
+ function line(u,v,a,c,color){out+='<line x1="'+u+'" y1="'+v+'" x2="'+a+'" y2="'+c+'" stroke="'+color+'"/>'}
+ function label(a,c,label,align){out+='<text fill="#49635c" font-size="11" text-anchor="'+align+'" x="'+a+'" y="'+c+'">'+label+'</text>'}
+ for(let i=0;i<=Math.round((max-min)/step);i++){let v=min+step*i;line(l,y(v),r,y(v),v===0?'#64786c':'#dce3da');label(l-4,y(v)+4,mode===2?v.toFixed(3):v,'end')}
+ for(const k of [1,8,16,24,32,40])label(x(k-1),b+17,k,'middle');
+ line(x(idx),t,x(idx),b,'#30483e');
+ function trace(v,col,width,dash=''){out+='<polyline fill="none" stroke="'+col+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-dasharray="'+dash+'" points="'+v.map((a,j)=>x(j)+','+y(a)).join(' ')+'"/>'}
+ S.forEach((s,i)=>{if(solo===-1||solo===i)trace(z.map((_,j)=>spot(s,j)),colors[i],mode===1?7-i:1.9)});
+ if(mode===1)trace(z,'#fff',1.4,'4 4');
+ S.forEach((s,i)=>{if(solo===-1||solo===i)out+='<circle r="'+(mode===1?8-i*1.3:4)+'" stroke="white" stroke-width=".8" fill="'+colors[i]+'" cx="'+x(idx)+'" cy="'+y(spot(s,idx))+'"/>'});
+ svg.innerHTML=out;
+ $('hint').textContent=['Original ages in years. Switch to Aligned to remove the fitted offset and scale.','The five curves overlap at this resolution. White dashes mark seed 42. Line widths vary so the colors remain visible.','Reported minus fitted age in years, magnified around zero. Differences near zero can reflect rounding.'][mode];
+ document.querySelectorAll('[data-v]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.v===mode));
+ $('pick').value=idx+1;$('pos').textContent='Position '+(idx+1)+' · sheet row '+(idx+2);$('back').disabled=idx===0;$('next').disabled=idx===39;
+ $('values').innerHTML=S.map((s,i)=>'<tr class="'+(solo>=0&&solo!==i?'dim':'')+'"><td><button data-i="'+i+'" aria-pressed="'+(solo===i)+'"><i style="background:'+colors[i]+'"></i>'+s.label+'</button></td><td>'+s.ages[idx].toFixed(s.precision===2?2:5)+'</td><td>'+aligned(s,idx).toFixed(5)+'</td><td>'+fmt(delta(s,idx))+'</td></tr>').join('');
+ $('draw').textContent='Seed 42 draw '+(idx+1)+' = '+z[idx].toFixed(7)+' · '+(idx>=32?'follow-up':'fit');
+}
+function select(j){idx=Math.max(0,Math.min(39,j));render()}
+document.querySelectorAll('[data-v]').forEach(btn=>btn.onclick=()=>{mode=+btn.dataset.v;render()});
+$('values').onclick=e=>{const btn=e.target.closest('button');if(btn){solo=solo===+btn.dataset.i?-1:+btn.dataset.i;render()}};
+$('all').onclick=()=>{solo=-1;render()};
+$('pick').oninput=e=>select(+e.target.value-1);$('back').onclick=()=>select(idx-1);$('next').onclick=()=>select(idx+1);
+function point(e){const l=mode===2?54:31;select(Math.round(39*(e.clientX-svg.getBoundingClientRect().left-l)/(svg.clientWidth-11-l)))}
+svg.onclick=point;svg.onpointermove=e=>{if(e.pointerType==='mouse')point(e)};
+function jump(j,v){mode=v;solo=-1;select(j);svg.scrollIntoView({block:'center'})}
+$('held').onclick=()=>jump(32,1);
+$('peak').onclick=()=>{const d=z.map((_,j)=>Math.max(...S.map(s=>Math.abs(delta(s,j)))));jump(d.indexOf(Math.max(...d)),2)};
+for(const pair of ties){const row=document.createElement('p');for(const k of pair){const btn=document.createElement('button');btn.textContent='Position '+k;btn.onclick=()=>jump(k-1,0);row.append(btn)}row.append(' Tied in '+S.filter(s=>s.ages[pair[0]-1]===s.ages[pair[1]-1]).map(s=>s.label).join(', ')+'.');$('ties').append(row)}
+for(const s of S){const p=document.createElement('p');p.append(s.label+' · '+s.sheet+'!'+s.col+'2:'+s.col+'41',document.createElement('br'),'a = '+s.a.toFixed(8)+' · b = '+s.b.toFixed(8),document.createElement('br'));for(const [name,url] of [['Paper',s.doi],['Workbook',s.source]]){const a=document.createElement('a');a.href=url;a.textContent=name;a.rel='noreferrer';a.target='_blank';p.append(a)}const c=document.createElement('code');c.textContent='SHA-256 '+s.hash;p.append(document.createElement('br'),c);$('links').append(p)}
+window.onresize=render;render();
+</script></html>
