@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twirl of Time · The closing arc</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d1c;color:#f4eddb;font:15px system-ui;display:grid;place-items:center;min-height:100vh}main{width:min(100%,1440px,calc((100vh - 100px)*1.6))}canvas{width:100%;display:block;touch-action:none}nav{display:flex;gap:14px;align-items:center;padding:12px 3%;flex-wrap:wrap}button{font:inherit;color:inherit;border:1px solid #43506b;border-radius:22px;background:#121c32;padding:8px 16px;cursor:pointer}button:hover{background:#243351}input{flex:1;min-width:100px;accent-color:#ffb253}small{color:#aab9d2;display:block;text-align:center;padding:0 10px 12px}@media(max-width:720px){main{width:100%}nav{gap:6px}button{font-size:12px;padding:6px 9px}}
+</style>
+<main><canvas width="1440" height="900" aria-label="Animated spiral with a radial closure, a center and two mirrored probes"></canvas>
+<nav><button id="play">Pause</button><input type="range" min="0" max="2400" value="0" aria-label="Animation time"><button id="closed">Closed loop</button><button id="circle">Circle</button><button id="pair">Signed pair</button><button id="reset">Reset probes</button></nav>
+<small>Drag on the dial to move the two probes together. Space pauses playback. The radius is compressed for visibility.</small></main>
+<script>
+const cv=document.querySelector('canvas'),g=cv.getContext('2d'),bar=document.querySelector('input'),$=s=>document.getElementById(s)
+const {PI,cos,sin,exp,log,abs,asinh,sinh,atan2,hypot}=Math,T=2*PI,ox=438,oy=450,iv='#fff4da',sl='#a8b7d3',ice='#6ee2ed',gold='#ffc15a',pink='#ff846c',ink='#090f20'
+const clip=x=>Math.min(1,Math.max(0,x)),smooth=x=>(x=clip(x),x*x*(3-2*x)),R=u=>65*asinh(4*exp(u)),xy=(u,a)=>[ox+R(u)*cos(a),oy-R(u)*sin(a)]
+let angle=1.15,lr=log(.76),time=0,running=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.search.includes('render'),start=performance.now()
+function txt(s,x,y,n,color=iv,font='Arial',weight='400',align='left'){g.fillStyle=color;g.textAlign=align;g.font=weight+' '+n+'px '+font;g.fillText(s,x,y)}
+function line(x,y,X,Y,c,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.lineWidth=w;g.strokeStyle=c;g.stroke()}
+function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,T);g.fillStyle=c;g.fill()}
+function ring(x,y,r,c,w=1){g.beginPath();g.arc(x,y,r,0,T);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function path(b,f=1,k=0){let p=new Path2D;for(let i=0;i<=420;i++){let a=PI*(2*f*i/420-1),v=xy(-b*a+k,a);if(i)p.lineTo(...v);else p.moveTo(...v)}return p}
+function sign(x){return x==null?'—':x>0?'+'+x:x<0?'−'+abs(x):'0'}
+function render(t){
+ let sweep=smooth(t/4),join=smooth((t-4)/1.5),b=1-smooth((t-6)/4)-smooth((t-11)/4)+2*smooth((t-20)/3),dual=smooth((t-15.4)/1.2)*(1-smooth((t-22)/1.5)),fade=1-smooth((t-23)/1)
+ let pair=dual>.5,closed=t>=5.5,chapter=t<4?0:!closed?1:pair?4:abs(b)<.0001?3:2
+ g.fillStyle='#080d1c';g.fillRect(0,0,1440,900)
+ let bg=g.createRadialGradient(ox,oy,0,ox,oy,440);bg.addColorStop(0,'#192652');bg.addColorStop(.78,'#0d162e');bg.addColorStop(1,'#080d1c');g.fillStyle=bg;g.fillRect(0,0,875,900)
+ g.lineCap='round';g.lineJoin='round'
+ for(let i=0;i<100;i++){let a=i*T/100,h=i%5?4:14;line(ox+(379-h)*cos(a),oy+(379-h)*sin(a),ox+379*cos(a),oy+379*sin(a),i%5?'#394561':'#8596b7',i%5?1:2);if(!(i%5))txt(String(i/5).padStart(2,'0'),ox+402*sin(a),oy-402*cos(a)+5,14,sl,'Consolas',400,'center')}
+ for(let i=-2;i<4;i++)ring(ox,oy,R(i),'#253453')
+ line(ox-352,oy,ox+352,oy,'#394862');line(ox,oy-352,ox,oy+352,'#273558')
+ g.setLineDash([4,7]);line(ox-356,oy,ox,oy,'#f9b667',1.6);g.setLineDash([])
+ let p=path(b,sweep),q=path(-b),v0=xy(b*PI,-PI),v1=xy(-b*PI,PI),end=xy(-b*(T*sweep-PI),T*sweep-PI)
+ g.save();g.globalAlpha=fade
+ if(closed){
+ let fill=new Path2D(p);fill.closePath()
+ g.save();g.clip(fill)
+ let col=g.createLinearGradient(95,320,620,670);col.addColorStop(0,'#5045eb');col.addColorStop(.55,'#273ab2');col.addColorStop(1,'#1c2260');g.fillStyle=col;g.globalAlpha=fade*(1-.55*dual);g.fillRect(0,0,880,900)
+ for(let i=1;i<=24;i++){g.globalAlpha=fade*(.24-i*.008);g.strokeStyle='#a6baff';g.lineWidth=1;g.stroke(path(b,1,-i*.105))}
+ g.restore()
+ if(dual>0){let f=new Path2D(q);f.closePath();g.save();g.globalAlpha=dual*.23;g.fillStyle=ice;g.fill(f);g.restore()}
+ }
+ let grad=g.createLinearGradient(100,450,710,450);grad.addColorStop(0,pink);grad.addColorStop(.45,gold);grad.addColorStop(.75,iv);grad.addColorStop(1,gold)
+ g.strokeStyle=grad;g.lineWidth=4;g.shadowColor='#ffab4866';g.shadowBlur=14;g.stroke(p);g.shadowBlur=0
+ if(dual){g.save();g.globalAlpha=dual;g.strokeStyle=ice;g.lineWidth=3;g.setLineDash([9,6]);g.stroke(q);g.restore()}
+ for(let i=0;i<20;i++){let a=-PI+T*i/20;if(i/20<=sweep)dot(...xy(-b*a,a),i%5?2.7:4,iv)}
+ if(join>0){let x=v1[0]+(v0[0]-v1[0])*join;line(v1[0],oy,x,oy,pink,5);dot(x,oy,6,iv)}
+ dot(...v0,5,pink);dot(...end,5,iv)
+ if(closed){let a=T*((t-5.5)/4%1)-PI,[x,y]=xy(-b*a,a);dot(x,y,12,'#ffe8b433');dot(x,y,5,'white')}
+ g.restore()
+ function W(a,k){return abs(lr+k*a)<1e-7||(abs(a-PI)<1e-7&&abs(lr)<=PI*abs(k))?null:+(lr < -k*a)}
+ let pts=[['O',ox,oy,1,1],...([angle,-angle].map((a,i)=>[i?'B':'A',...xy(lr,a),W(a,b),W(a,-b)]))]
+ for(let [l,x,y,w,z] of pts){let c=l==='O'?iv:ice;ring(x,y,10,ink,5);ring(x,y,9,c,2);dot(x,y,4,c);txt(l,x+13,y-11,19,c,'Arial',700)}
+ line(871,74,871,827,'#293751')
+ txt('TWIRL OF TIME     /     JULIA STUDY',925,98,18,gold,'Consolas',600)
+ txt(['The spiral','Closing the cut','Inside and out','The circle','Opposite turns'][chapter],922,178,55,iv,'Georgia')
+ let words=[['One turn changes the radius.','Follow the two ends to the cut.'],['Join the ends along the negative real axis.','The seam completes the boundary.'],['The loop encloses O throughout.','Watch A and B trade places relative to it.'],['At b = 0 the two ends meet.','No straight segment is needed.'],['Trace the cyan reflection in reverse.','Shared regions have net winding zero.']][chapter]
+ words.forEach((s,i)=>txt(s,925,235+32*i,21,sl))
+ txt('r / r₀ = exp(−bθ)',925,350,32,iv,'Georgia');txt('b = '+(b<-.0001?'−':'+')+abs(b).toFixed(3),1370,350,23,gold,'Consolas',400,'right')
+ line(925,391,1370,391,'#394762')
+ txt('WINDING NUMBER',925,437,17,sl,'Consolas',600)
+ let cols=pair?['Amber','Cyan','Sum']:['Amber']
+ cols.forEach((s,i)=>txt(s,1350-110*(cols.length-1-i),487,18,s==='Cyan'?ice:s==='Amber'?gold:iv,'Arial',400,'right'))
+ pts.forEach(([l,x,y,w,z],i)=>{let Y=538+i*65;txt(l==='O'?'O   Origin':l+'   Probe',925,Y,21,l==='O'?iv:ice);(pair?[w,z==null?null:-z,z==null||w==null?null:w-z]:[w]).forEach((j,k)=>txt(!closed?'open':j==null?'on':sign(j),1350-110*(cols.length-1-k),Y,26,k===0?gold:k===1?ice:iv,'Consolas',600,'right'));line(925,Y+20,1370,Y+20,'#26344f')})
+ txt(pair?'Opposite orientations  ·  common seam':closed?'Counterclockwise  ·  radial closure':'Open paths have no integer index here.',925,745,19,sl)
+ txt('SEED  0     /     RADIAL SCALE  asinh',925,809,17,'#869bbd','Consolas')
+ line(0,897,1440*t/24,897,gold,3)
+}
+function at(t){time=t;start=performance.now()-1000*t;bar.value=Math.round(t*100);render(t)}
+function pause(){running=false;$('play').textContent='Play'}
+function toggle(){if(running)pause();else{running=true;start=performance.now()-time*1000;$('play').textContent='Pause'}}
+$('play').onclick=toggle;bar.oninput=()=>{pause();at(+bar.value/100)}
+for(let [id,t] of [['closed',5.8],['circle',10.5],['pair',18]])$(id).onclick=()=>{pause();at(t)}
+$('reset').onclick=()=>{angle=1.15;lr=log(.76);render(time)}
+function probe(e){let a=cv.getBoundingClientRect(),x=1440*(e.clientX-a.x)/a.width-ox,y=oy-900*(e.clientY-a.y)/a.height,r=hypot(x,y);if(r>355||r<24)return;angle=Math.min(PI-.075,Math.max(.075,abs(atan2(y,x))));lr=log(sinh(r/65)/4);render(time)}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);probe(e)};cv.onpointermove=e=>{if(e.buttons)probe(e)}
+document.onkeydown=e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}}
+function tick(now){if(running){time=((now-start)/1000+24)%24;render(time);bar.value=Math.round(time*100)}requestAnimationFrame(tick)}
+if(!running)pause();at(running?0:5.8);if(!location.search.includes('render'))requestAnimationFrame(tick)
+</script></html>
